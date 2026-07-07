@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background: linear-gradient(145deg, #f7efe9 0%, #ede0d4 40%, #e6ccb2 85%, #ddb892 100%);
+  color: #3f2e2e;
+  font-family: var(--font-sans);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 100, 90, 0.2) transparent;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom background orbs inspired by the warm sunset spheres in the references */
+.glow-orb-terracotta {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(225, 110, 74, 0.45) 0%, rgba(243, 158, 118, 0.1) 70%);
+}
+
+.glow-orb-sandy {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(237, 224, 212, 0.7) 0%, rgba(182, 141, 119, 0.1) 70%);
+}
+
+.glow-orb-forest {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(24, 78, 58, 0.22) 0%, rgba(25, 68, 51, 0) 75%);
+}
+
+/* Glassmorphism panel configurations with high-end tactile contours matching Vision Pro layout and Cannabis Lab */
+.glass-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(25px) saturate(140%);
+  -webkit-backdrop-filter: blur(25px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 
+    0 20px 40px -15px rgba(225, 110, 74, 0.08), 
+    0 1px 1px 0 rgba(255, 255, 255, 0.9) inset, 
+    0 10px 20px -10px rgba(92, 64, 51, 0.06);
+}
+
+.frosted-glass-premium {
+  background: rgba(255, 255, 255, 0.42) !important;
+  backdrop-filter: blur(35px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(35px) saturate(160%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 
+    0 30px 60px -15px rgba(28, 19, 17, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.glass-rose-accent {
+  background: linear-gradient(135deg, rgba(225, 110, 74, 0.95) 0%, rgba(243, 158, 118, 0.88) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 20px 45px -12px rgba(225, 110, 74, 0.35),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.glass-dark {
+  background: rgba(26, 18, 16, 0.95);
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* 3D Tactile Popup Style Panels as represented in Image 3 (Vision Pro) */
+.pop-card-3d {
+  background: #ffffff;
+  border: 1.5px solid rgba(28, 19, 17, 0.08); /* Sleek hairline boundary so they can easily see the 3D edges */
+  border-radius: 2.2rem;
+  box-shadow: 
+    0 25px 50px -12px rgba(28, 19, 17, 0.16), 
+    0 12px 24px -10px rgba(225, 110, 74, 0.15),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -5px 0 0 rgba(28, 19, 17, 0.03); /* Tactile bottom bezel depth */
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pop-card-3d-static {
+  background: #ffffff;
+  border: 1.5px solid rgba(28, 19, 17, 0.08); /* Sleek hairline boundary so they can easily see the 3D edges */
+  border-radius: 2.2rem;
+  box-shadow: 
+    0 25px 50px -12px rgba(28, 19, 17, 0.16), 
+    0 12px 24px -10px rgba(225, 110, 74, 0.15),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -5px 0 0 rgba(28, 19, 17, 0.03); /* Tactile bottom bezel depth */
+}
+
+.pop-card-3d:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(225, 110, 74, 0.2);
+  box-shadow: 
+    0 35px 60px -15px rgba(28, 19, 17, 0.22), 
+    0 15px 30px -10px rgba(225, 110, 74, 0.15),
+    inset 0 2px 0 0 rgba(255, 255, 255, 1);
+}
+
+.glow-card-peach {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.7) 0%, rgba(253, 224, 71, 0.1) 100%);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+  box-shadow: 
+    0 15px 30px -10px rgba(249, 115, 22, 0.1),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Puffy plastic standard 3D buttons */
+.btn-puffy-peach {
+  background: linear-gradient(180deg, #f39e76 0%, #e16e4a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 4px solid #b24827;
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -4px rgba(225, 110, 74, 0.35);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.255);
+}
+
+.btn-puffy-peach:hover {
+  transform: translateY(1px);
+  border-bottom-width: 2.5px;
+  box-shadow: 0 6px 15px -4px rgba(225, 110, 74, 0.4);
+}
+
+.btn-puffy-peach:active {
+  transform: translateY(3.5px);
+  border-bottom-width: 0.5px;
+  box-shadow: 0 2px 8px -4px rgba(225, 110, 74, 0.2);
+}
+
+.btn-puffy-dark {
+  background: #1c1311;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 4px solid #000000;
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -4px rgba(28, 19, 17, 0.3);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.255);
+}
+
+.btn-puffy-dark:hover {
+  transform: translateY(1px);
+  border-bottom-width: 2.5px;
+  box-shadow: 0 6px 15px -4px rgba(28, 19, 17, 0.35);
+}
+
+.btn-puffy-dark:active {
+  transform: translateY(3.5px);
+  border-bottom-width: 0.5px;
+  box-shadow: 0 2px 8px -4px rgba(28, 19, 17, 0.15);
+}
+
+.btn-puffy-light {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 4px solid #ede0d4;
+  color: #170f0e;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -4px rgba(92, 64, 51, 0.08);
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.255);
+}
+
+.btn-puffy-light:hover {
+  transform: translateY(1px);
+  border-bottom-width: 2.5px;
+  box-shadow: 0 6px 15px -4px rgba(92, 64, 51, 0.12);
+}
+
+.btn-puffy-light:active {
+  transform: translateY(3.5px);
+  border-bottom-width: 0.5px;
+  box-shadow: 0 2px 8px -4px rgba(92, 64, 51, 0.04);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 90, 80, 0.25);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 90, 80, 0.45);
+}
+
+/* Tactile pill styled inputs */
+input, select, textarea {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #2b1a1a !important;
+  border-radius: 9999px !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  font-size: 0.75rem !important;
+  padding: 0.65rem 1.3rem !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  background-color: rgb(255, 255, 255) !important;
+  border-color: rgba(225, 110, 74, 0.5) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 4px rgba(225, 110, 74, 0.1) !important;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(225, 110, 74, 0.5);
+  outline-offset: 2px;
+}
+
+/* Standard Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Vision Pro / Cannabis Lab style pills */
+.vision-glass {
+  background: rgba(30, 20, 18, 0.55);
+  backdrop-filter: blur(45px) saturate(180%);
+  -webkit-backdrop-filter: blur(45px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 
+    0 40px 100px -15px rgba(0, 0, 0, 0.65), 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25), 
+    0 10px 30px -10px rgba(0, 0, 0, 0.4);
+}
+
+.btn-pill-dark {
+  background-color: #1a1210;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+.btn-pill-dark:hover {
+  background-color: #2e1f1c;
+  transform: translateY(-1px);
+}
+
+.btn-pill-light {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1a1210;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+.btn-pill-light:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.text-earth-dark {
+  color: #3a221f;
+}
+
+.text-earth-muted {
+  color: #7a605c;
+}

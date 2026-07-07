@@ -1,0 +1,6 @@
+{
+  "name": "ZXLL",
+  "description": "An premium AI-powered personal finance assistant that helps users track goals, predict expenses, run budget checks, detect anomalies, calculate financial health, and converse with a smart financial advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
