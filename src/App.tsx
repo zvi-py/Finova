@@ -770,7 +770,12 @@ export default function App() {
 
         {/* Global Transparent Navigation bar */}
         <header className="max-w-7xl w-full mx-auto py-5 flex items-center justify-between z-30 px-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <img 
+              src="/assets/aistudio/image_92d1a0da.png" 
+              alt="ZXLL Dollar Heart Logo" 
+              className="w-8 h-8 object-contain drop-shadow-md" 
+            />
             <span className="text-xl font-bold tracking-widest text-[#1A1A18] font-serif uppercase">
               ZXLL<span className="text-[#D4900A]">.</span>
             </span>
@@ -1684,6 +1689,11 @@ export default function App() {
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
+            <img 
+              src="/assets/aistudio/image_92d1a0da.png" 
+              alt="ZXLL Icon" 
+              className="lg:hidden w-7 h-7 object-contain drop-shadow-sm shrink-0" 
+            />
             <div>
               <span className="text-[9px] md:text-[10px] font-mono text-[#e16e4a] tracking-wider font-semibold uppercase block truncate max-w-[140px] sm:max-w-none">
                 FINOVA LIVING INTELLIGENCE LAYER

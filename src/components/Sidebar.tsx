@@ -58,8 +58,12 @@ export default function Sidebar({ currentTab, setTab, user, onLogout, mobileOpen
           {/* Logo Brand */}
           <div className="p-6 border-b border-[#2b1a18] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#e16e4a] to-[#f39e76] flex items-center justify-center font-bold text-white shadow-md">
-                <WalletCards size={14} className="text-white" />
+              <div className="w-9 h-9 flex items-center justify-center shrink-0">
+                <img 
+                  src="/assets/aistudio/image_92d1a0da.png" 
+                  alt="ZXLL Logo" 
+                  className="w-9 h-9 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] hover:scale-105 transition-transform duration-200" 
+                />
               </div>
               <div>
                 <h1 className="text-lg font-bold text-white tracking-tight leading-none">
